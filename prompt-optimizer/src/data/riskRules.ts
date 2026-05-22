@@ -1,0 +1,88 @@
+import type { RiskRule } from '../types/templates'
+
+export const riskRules = [
+  {
+    id: 'no-text',
+    label: '无文字',
+    negativeTerm: '文字',
+    required: true,
+    promptHint: '不要生成任何装饰文字或说明文字。',
+  },
+  {
+    id: 'no-watermark',
+    label: '无水印',
+    negativeTerm: '水印',
+    required: true,
+    promptHint: '画面不出现水印、署名或平台标识。',
+  },
+  {
+    id: 'no-qr-code',
+    label: '无二维码',
+    negativeTerm: '二维码',
+    required: true,
+    promptHint: '画面不出现二维码或可扫描图案。',
+  },
+  {
+    id: 'no-price',
+    label: '无价格',
+    negativeTerm: '价格',
+    required: true,
+    promptHint: '画面不添加价格、折扣数字或货币符号。',
+  },
+  {
+    id: 'no-promo-badge',
+    label: '无促销标签',
+    negativeTerm: '促销标签',
+    required: true,
+    promptHint: '画面不添加满减、折扣、爆款等促销贴纸。',
+  },
+  {
+    id: 'no-brand-logo',
+    label: '无无关品牌 Logo',
+    negativeTerm: '无关品牌 Logo',
+    required: true,
+    promptHint: '不生成未授权或无关品牌标识。',
+  },
+  {
+    id: 'no-ip',
+    label: '无侵权 IP',
+    negativeTerm: '侵权 IP',
+    required: true,
+    promptHint: '不生成动漫、影视、游戏等侵权角色或元素。',
+  },
+  {
+    id: 'keep-structure',
+    label: '不改变商品结构',
+    negativeTerm: '商品变形',
+    required: true,
+    promptHint: '商品结构、比例和边缘必须真实准确。',
+  },
+  {
+    id: 'clear-label',
+    label: '保持标签清晰',
+    negativeTerm: '标签扭曲',
+    required: false,
+    promptHint: '包装和标签区域保持清晰，不出现乱码或扭曲。',
+  },
+  {
+    id: 'no-exaggerated-effect',
+    label: '不夸大功效',
+    negativeTerm: '夸大功效',
+    required: true,
+    promptHint: '不添加未经证明的功能效果或医疗化表达。',
+  },
+  {
+    id: 'no-extra-accessories',
+    label: '不添加未售卖配件',
+    negativeTerm: '多余配件',
+    required: true,
+    promptHint: '不添加商品包装外未售卖的配件或赠品。',
+  },
+  {
+    id: 'clean-background',
+    label: '背景不杂乱',
+    negativeTerm: '杂乱背景',
+    required: false,
+    promptHint: '背景干净，不抢主体，不堆叠无关道具。',
+  },
+] satisfies RiskRule[]

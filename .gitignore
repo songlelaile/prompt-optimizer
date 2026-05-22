@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+dist-electron/
+dist-ssr/
+release/
+logs/
+*.log
+*.local
+.env
+.env.*
+!.env.example
+.vite/
+coverage/

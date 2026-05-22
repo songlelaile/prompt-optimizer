@@ -1,0 +1,81 @@
+import type { PlatformRule } from '../types/templates'
+
+const defaultRiskRuleIds = [
+  'no-text',
+  'no-watermark',
+  'no-qr-code',
+  'no-price',
+  'no-promo-badge',
+  'no-brand-logo',
+  'no-ip',
+  'keep-structure',
+  'no-exaggerated-effect',
+  'no-extra-accessories',
+]
+
+export const platformRules = [
+  {
+    id: 'taobao',
+    label: '淘宝',
+    visualFocus: ['高点击率', '主体清晰', '卖点直观', '主图裁切安全'],
+    defaultSizeId: 'main-square',
+    defaultRiskRuleIds,
+    promptAddon: '适合淘宝高点击率商品主图，主体明确，背景干净，卖点一眼可见。',
+  },
+  {
+    id: 'tmall',
+    label: '天猫',
+    visualFocus: ['品牌感', '品质信任', '规范电商视觉', '商品质感'],
+    defaultSizeId: 'main-square',
+    defaultRiskRuleIds,
+    promptAddon: '适合天猫品牌化商品视觉，强调质感、可信度和规范商业呈现。',
+  },
+  {
+    id: 'douyin',
+    label: '抖音',
+    visualFocus: ['强视觉冲击', '移动端竖图', '封面识别', '主体突出'],
+    defaultSizeId: 'ad-vertical',
+    defaultRiskRuleIds,
+    promptAddon: '适合抖音移动端封面和信息流广告，主体醒目，第一眼识别强。',
+  },
+  {
+    id: 'xiaohongshu',
+    label: '小红书',
+    visualFocus: ['真实生活感', '自然光', '种草氛围', '分享感'],
+    defaultSizeId: 'poster-vertical',
+    defaultRiskRuleIds,
+    promptAddon: '适合小红书种草封面，真实自然，有生活方式氛围和轻分享感。',
+  },
+  {
+    id: 'amazon',
+    label: '亚马逊',
+    visualFocus: ['白底', '商品占比高', '无文字水印', '包装标签准确'],
+    defaultSizeId: 'main-square',
+    defaultRiskRuleIds: [...defaultRiskRuleIds, 'clear-label'],
+    promptAddon: '适合亚马逊商品图，白底干净，商品占比高，包装和标签保持准确。',
+  },
+  {
+    id: 'independent-site',
+    label: '独立站',
+    visualFocus: ['品牌感', '官网首屏', '情绪场景', '留白适配'],
+    defaultSizeId: 'banner-wide',
+    defaultRiskRuleIds,
+    promptAddon: '适合独立站首屏或品牌视觉，保留排版空间，突出品牌气质和情绪场景。',
+  },
+  {
+    id: 'google-shopping',
+    label: 'Google Shopping',
+    visualFocus: ['商品清晰', '背景简洁', '规格准确', '识别稳定'],
+    defaultSizeId: 'main-square',
+    defaultRiskRuleIds: [...defaultRiskRuleIds, 'clear-label'],
+    promptAddon: '适合 Google Shopping 商品展示，商品信息清楚，背景简洁，规格表达准确。',
+  },
+  {
+    id: 'etsy',
+    label: 'Etsy',
+    visualFocus: ['手作感', '材质细节', '自然生活方式', '温暖真实'],
+    defaultSizeId: 'quick-square',
+    defaultRiskRuleIds,
+    promptAddon: '适合 Etsy 商品展示，突出手作质感、材料细节和真实生活方式。',
+  },
+] satisfies PlatformRule[]
